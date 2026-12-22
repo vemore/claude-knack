@@ -1,9 +1,0 @@
-{
-  "name": "atelier",
-  "description": "A light working method for solo projects: a wiki for facts, skills for procedures, one file per backlog problem, reviewed multi-agent workflows. Sets up new projects and migrates existing ones without losing a line of their documentation.",
-  "author": { "name": "vemore", "url": "https://github.com/vemore" },
-  "homepage": "https://github.com/vemore/claude-atelier",
-  "repository": "https://github.com/vemore/claude-atelier",
-  "license": "MIT",
-  "keywords": ["wiki", "skills", "backlog", "workflow", "migration"]
-}

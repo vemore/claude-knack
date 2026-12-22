@@ -1,5 +1,5 @@
 ---
-name: lancer-workflow
+name: workflow
 description: "Write and run a multi-agent workflow with the right model per task, an independent review and escalation (Sonnet high, Opus medium, Opus high). Use when the user or the project's CLAUDE.md asks for a workflow, for a task with several files, sources or independent steps."
 ---
 
@@ -23,13 +23,13 @@ one would do and ask.
 
    A table in the project's CLAUDE.md replaces this one.
 4. Have every result reviewed by **another** agent, against the brief and the `review` criteria of
-   `.claude/atelier.json`, on evidence (test output, screenshot, diff), not on the author's report.
+   `.knack.json`, on evidence (test output, screenshot, diff), not on the author's report.
 5. Refused with a small fix: same model again. Much to redo: next step of the ladder. Refused at
    `opus` / `high`: stop and report the defects to the user.
 6. Agents that edit the same files or share a resource (browser, device, database) run one after the
    other, or in worktrees.
 7. Ask each agent what it learned. Then, yourself: facts to the wiki, procedures to skills
-   (`/atelier:skill`), unrelated defects to the backlog. Merge worktree branches, test, deliver.
+   (`/knack:skill`), unrelated defects to the backlog. Merge worktree branches, test, deliver.
 
 ## Escalation with review
 

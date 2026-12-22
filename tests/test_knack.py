@@ -1,4 +1,4 @@
-"""Tests of plugins/atelier: configuration, checks, migration coverage and hooks."""
+"""Tests of plugins/knack: configuration, checks, migration coverage and hooks."""
 
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-PLUGIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins", "atelier")
+PLUGIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins", "knack")
 sys.path.insert(0, os.path.join(PLUGIN, "scripts"))
 
 import docs  # noqa: E402
@@ -31,7 +31,7 @@ class Project(unittest.TestCase):
             handle.write(text)
 
     def configure(self, **conf):
-        self.write(".claude/atelier.json", json.dumps(conf))
+        self.write(".knack.json", json.dumps(conf))
 
     def check(self):
         return docs.check(self.root, docs.load(self.root))
@@ -42,7 +42,7 @@ class Project(unittest.TestCase):
 
     def hook(self, mode, **payload):
         payload.setdefault("cwd", self.root)
-        done = subprocess.run([sys.executable, os.path.join(PLUGIN, "hooks", "atelier_hook.py"), mode],
+        done = subprocess.run([sys.executable, os.path.join(PLUGIN, "hooks", "knack_hook.py"), mode],
                               input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                               universal_newlines=True)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
@@ -104,6 +104,12 @@ class Migration(Project):
         self.assertEqual(docs.coverage(self.root, "HEAD"),
                          ["CLAUDE.md:3: The proxy listens on port 9999 only."])
 
+    def test_templates_are_printed(self):
+        for name in ("CLAUDE", "backlog", "destinations"):
+            done = subprocess.run([sys.executable, docs.__file__, "template", name], check=True,
+                                  stdout=subprocess.PIPE, universal_newlines=True)
+            self.assertTrue(done.stdout.startswith("# "))
+
     def test_unknown_base_is_an_error(self):
         self.write("a.md", "a\n")
         self.commit()
@@ -129,20 +135,22 @@ class Hooks(Project):
         self.assertIsNone(self.hook("edit", tool_input={"file_path": self.root + "/CLAUDE.md"}))
 
     def test_session_gives_the_method_and_the_settings(self):
-        self.configure(wiki="docs", delivery="push", test="make test", review="photorealism")
+        self.configure(wiki="docs", delivery="push", language="French", test="make test", review="photorealism")
         self.write("docs/index.md", "x\n")
         self.write("src/a.txt", "x\n")
         out = self.hook("session", cwd=self.root + "/src")
         self.assertEqual(out["hookEventName"], "SessionStart")
         text = out["additionalContext"]
-        for part in ("## Skills", "## Backlog", "`docs/index.md`", "make test", "photorealism", "commit and push"):
+        for part in ("## Skills", "## Backlog", "`docs/index.md`", "language: French", "make test", "photorealism", "commit and push"):
             self.assertIn(part, text)
         self.assertNotIn("{wiki}", text)
         self.assertLess(len(text), 9000)  # Claude Code truncates at 10,000
 
     def test_subagent_is_briefed(self):
-        self.configure()
-        self.assertIn("`wiki/`", self.hook("subagent")["additionalContext"])
+        self.configure(language="French")
+        text = self.hook("subagent")["additionalContext"]
+        self.assertIn("`wiki/`", text)
+        self.assertIn("French", text)
 
     def test_edit_reports_the_edited_file_only(self):
         self.configure(max_lines=2)
@@ -153,7 +161,7 @@ class Hooks(Project):
         self.assertIn("5 lines", out["additionalContext"])
 
     def test_broken_configuration_is_said_not_raised(self):
-        self.write(".claude/atelier.json", "{")
+        self.write(".knack.json", "{")
         self.assertIn("unreadable", self.hook("session")["additionalContext"])
 
 

@@ -12,7 +12,7 @@
 | a known limit or pitfall | wiki, or the known pitfalls of the skill concerned |
 | to do, ideas, known bugs, roadmap | backlog; the overall direction can stay a wiki page |
 | general method (keep docs current, split files, make skills, review) | already in the plugin: remove |
-| the same method with another value (limit, folder, test command) | `.claude/atelier.json` |
+| the same method with another value (limit, folder, test command) | `.knack.json` |
 | a method that contradicts the plugin | conflict: ask |
 | what the code or a manifest already states exactly | propose deletion |
 

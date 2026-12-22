@@ -1,11 +1,11 @@
 {
-  "name": "claude-atelier",
+  "name": "claude-knack",
   "owner": { "name": "vemore", "url": "https://github.com/vemore" },
-  "metadata": { "description": "Marketplace of the atelier plugin: a light working method for Claude Code projects." },
+  "metadata": { "description": "Marketplace of the knack plugin: a light working method for Claude Code projects." },
   "plugins": [
     {
-      "name": "atelier",
-      "source": "./plugins/atelier",
+      "name": "knack",
+      "source": "./plugins/knack",
       "description": "A light working method for solo projects: wiki, skills, one-file backlog, reviewed workflows. Sets up new projects and migrates existing ones."
     }
   ]

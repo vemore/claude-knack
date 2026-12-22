@@ -1,20 +1,20 @@
-# claude-atelier
+# claude-knack
 
-Marketplace et plugin Claude Code `atelier` : une méthode de travail légère, partagée entre projets. Présentation et usage : [README.md](README.md).
+Claude Code marketplace and plugin `knack`: a light working method shared between projects. Presentation and usage: [README.md](README.md).
 
-## Règles
+## Rules
 
-- **Dépôt public** : jamais de nom de projet, de personne, de machine ou de domaine, d'adresse, de chemin privé ni de secret, y compris dans les exemples et les messages de commit.
-- Les règles communes ont un seul propriétaire : `plugins/atelier/rules/method.md`. Elles sont chargées dans chaque session de chaque projet : corriger une règle plutôt qu'en ajouter une, et rester sous 9 000 caractères (testé).
-- Ce qui varie d'un projet à l'autre est une clé de `.claude/atelier.json` (`DEFAULTS` dans `plugins/atelier/scripts/docs.py`), documentée dans le skill `init` et testée.
-- Python 3.9, bibliothèque standard. Les hooks ne bloquent jamais un outil et restent muets sans `.claude/atelier.json`.
-- Le contenu du plugin est en anglais ; il écrit la documentation des projets dans leur langue. README et ce fichier sont en français.
-- Pas de champ `version` dans `plugin.json` : chaque commit de `main` est distribué. Ne pousser sur `main` que ce qui est testé.
+- **Public repository**: never a project, person, machine or domain name, an address, a private path or a secret, examples and commit messages included.
+- The common rules have one owner: `plugins/knack/rules/method.md`. They are loaded in every session of every project: correct a rule rather than add one, and stay under 9,000 characters (tested).
+- What varies between projects is a key of `.knack.json` (`DEFAULTS` in `plugins/knack/scripts/docs.py`), documented in the `init` skill and tested.
+- Python 3.9, standard library. Hooks never block a tool and stay silent without `.knack.json`.
+- Everything in this repository is in English. What the plugin writes in a project is in that project's language.
+- No `version` field in `plugin.json`: every commit on `main` is distributed. Push to `main` only what is tested.
 
-## Vérifier
+## Check
 
 ```bash
 python3 -m unittest discover -s tests
-claude plugin validate plugins/atelier && claude plugin validate plugins/atelier/skills && claude plugin validate .
-claude --plugin-dir plugins/atelier   # essai dans un projet
+claude plugin validate plugins/knack && claude plugin validate plugins/knack/skills && claude plugin validate .
+claude --plugin-dir plugins/knack   # try it in a project
 ```

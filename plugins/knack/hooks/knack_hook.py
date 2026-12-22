@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hooks of the atelier plugin: ``session``, ``subagent`` and ``edit`` (JSON payload on stdin).
+"""Hooks of the knack plugin: ``session``, ``subagent`` and ``edit`` (JSON payload on stdin).
 
-Silent, exit 0, in a project without ``.claude/atelier.json``. Never blocks a tool call.
+Silent, exit 0, in a project without ``.knack.json``. Never blocks a tool call.
 """
 
 import json
@@ -37,6 +37,9 @@ def session(root, conf):
     lines.append("- Open backlog entries: %d (`%s/`)." % (
         len(docs.backlog_entries(root, conf)), conf["backlog"]))
     lines.append("- Delivery: " + docs.DELIVERY[conf["delivery"]])
+    if conf["language"]:
+        lines.append("- Documentation language: %s, for CLAUDE.md, wiki, skills and backlog, headings included."
+                     % conf["language"])
     if conf["test"]:
         lines.append("- Before a commit, run: `%s`." % conf["test"])
     if conf["review"]:
@@ -70,17 +73,20 @@ def main():
         conf = docs.load(root)
     except ValueError as error:
         if mode != "subagent":
-            emit(mode, "atelier: %s. The working method is off until it is fixed." % error)
+            emit(mode, "knack: %s. The working method is off until it is fixed." % error)
         return 0
     if mode == "session":
         emit(mode, session(root, conf))
     elif mode == "subagent":
-        emit(mode, rules("subagent.md", conf))
+        text = rules("subagent.md", conf)
+        if conf["language"]:
+            text += "\n- Any project documentation you write is in this language: %s." % conf["language"]
+        emit(mode, text)
     else:
         relative = docs.rel(root, path)
         found = [p for p in docs.check(root, conf) if p.startswith(relative + ":")]
         if found:
-            emit(mode, "atelier: fix this before you finish.\n" + "\n".join(found))
+            emit(mode, "knack: fix this before you finish.\n" + "\n".join(found))
     return 0
 
 

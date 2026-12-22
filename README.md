@@ -1,68 +1,70 @@
-# atelier
+# knack
 
-Un plugin [Claude Code](https://code.claude.com) qui donne à tous vos projets **la même méthode de travail légère**, et la garde à jour partout.
+A [Claude Code](https://code.claude.com) plugin that gives all your projects **the same light working method**, and keeps it up to date everywhere. What worked once becomes a habit.
 
-- **Wiki** : tout ce qui est appris est noté, daté, dans la page de son thème ; `unknown` plutôt qu'une supposition.
-- **Skills** : une procédure qui resservira devient un skill ; un skill qui échoue est corrigé aussitôt.
-- **Backlog** : un défaut trivial est corrigé tout de suite, les autres ont chacun leur fichier.
-- **Workflows multi-agents** : le bon modèle par tâche, une revue indépendante, une escalade.
-- **Fichiers courts** : 100 lignes au plus par fichier Markdown de la méthode (réglable), découpage par thème.
+- **Wiki**: everything learned is written down, dated, in the page of its theme; `unknown` rather than a guess.
+- **Skills**: a procedure that will be needed again becomes a skill; a skill that fails is fixed at once.
+- **Backlog**: a trivial defect is fixed on the spot, any other gets its own file.
+- **Multi-agent workflows**: the right model per task, an independent review, an escalation.
+- **Short files**: at most 100 lines per Markdown file of the method (adjustable), split by theme.
 
-## Installer
+The plugin speaks English; **the documentation it writes is in your project's language**.
+
+## Install
 
 ```text
-/plugin marketplace add vemore/claude-atelier
-/plugin install atelier@claude-atelier
+/plugin marketplace add vemore/claude-knack
+/plugin install knack@claude-knack
 ```
 
-Installé pour l'utilisateur, le plugin est disponible partout et **ses hooks restent muets** dans un projet sans `.claude/atelier.json`. Il faut Python 3.9 ou plus, et git.
+Installed for the user, the plugin is available everywhere and **its hooks stay silent** in a project without `.knack.json`. It needs Python 3.9 or later, and git.
 
-## Utiliser
+## Use
 
-| Commande | Rôle |
+| Command | Role |
 |---|---|
-| `/atelier:init` | équiper un projet neuf ou presque sans documentation |
-| `/atelier:migrer` | migrer un projet existant, quels que soient son `CLAUDE.md` et sa documentation |
-| `/atelier:skill` | créer un skill de projet, ou améliorer celui qui a échoué |
-| `/atelier:backlog` | noter un problème, trier, traiter une entrée |
-| `/atelier:lancer-workflow` | lancer un workflow avec modèles, revue et escalade |
-| `/atelier:remonter` | renvoyer vers ce dépôt une amélioration utile à tous les projets |
+| `/knack:init` | set up a new or almost undocumented project |
+| `/knack:migrate` | migrate an existing project, whatever its `CLAUDE.md` and documentation |
+| `/knack:skill` | create a project skill, or improve one that failed |
+| `/knack:backlog` | record a problem, sort, work on an entry |
+| `/knack:workflow` | run a workflow with models, review and escalation |
+| `/knack:upstream` | send an improvement useful to every project back to this repository |
 
-### Migrer un projet existant
+### Migrate an existing project
 
-1. **Inventaire** de toutes les instructions et de tous les documents.
-2. **Plan** : une destination par section (`CLAUDE.md`, wiki, skill, backlog, réglage, suppression). Les dossiers existants sont adoptés plutôt que déplacés. Une règle du projet qui contredit la méthode vous est soumise.
-3. **Migration** sur une branche, après votre accord, un commit par étape.
-4. **Preuve** : un outil liste chaque ligne de l'ancienne documentation qui ne se retrouve plus nulle part, et un agent neuf répond à des questions sur le projet migré.
-5. **Fusion** seulement après votre accord.
+1. **Inventory** of all instructions and documents, and of the project's language.
+2. **Plan**: one destination per section (`CLAUDE.md`, wiki, skill, backlog, setting, deletion). Existing folders are adopted rather than moved. A project rule that contradicts the method is submitted to you.
+3. **Migration** on a branch, after your approval, one commit per step.
+4. **Proof**: a tool lists every line of the old documentation that is nowhere any more, and a fresh agent answers questions about the migrated project.
+5. **Merge** only after your approval.
 
-## Ce qui vit où
+## What lives where
 
-| Dans le plugin | Dans le projet |
+| In the plugin | In the project |
 |---|---|
-| Les règles communes, injectées au début de chaque session et résumées aux sous-agents | `CLAUDE.md` court : objectif et règles propres au projet |
-| Les skills de méthode | Les skills métier, le wiki, le backlog |
-| Le contrôle après modification d'un fichier Markdown : longueur, liens, index, en-têtes des skills | `.claude/atelier.json` : dossiers, limite, livraison, commande de test, critères de revue |
+| The common rules, injected at the start of each session and summarised for subagents | A short `CLAUDE.md`: purpose and rules of the project |
+| The method skills | The project's own skills, wiki and backlog |
+| The check after a Markdown edit: length, links, index, skill frontmatter | `.knack.json`: folders, limit, language, delivery, test command, review criteria |
 
-Les réglages sont décrits dans [le skill `init`](plugins/atelier/skills/init/SKILL.md). L'autorisation de lancer des workflows sans demander s'écrit dans le `CLAUDE.md` du projet : c'est à vous de la donner, pas au plugin.
+The settings are described in [the `init` skill](plugins/knack/skills/init/SKILL.md). Permission to start workflows without asking is written in the project's `CLAUDE.md`: it is yours to give, not the plugin's.
 
-## Mettre à jour
+## Update
 
-Chaque commit de `main` est une mise à jour. Pour les recevoir automatiquement : `/plugin`, onglet **Marketplaces**, `claude-atelier`, activer l'auto-update (désactivé par défaut). À la main :
+Every commit on `main` is an update. To receive them automatically: `/plugin`, **Marketplaces** tab, `claude-knack`, turn auto-update on (off by default). By hand:
 
 ```bash
-claude plugin marketplace update claude-atelier
-claude plugin update atelier@claude-atelier
+claude plugin marketplace update claude-knack
+claude plugin update knack@claude-knack
 ```
 
-Une nouvelle session est ensuite nécessaire.
+A new session is then needed.
 
-## Limites
+## Limits
 
-- Les sessions cloud ne chargent pas les marketplaces déclarées par un projet : les règles communes n'y sont donc pas injectées, sauf si le plugin est synchronisé avec le compte.
-- Les contrôles signalent, ils ne bloquent pas.
-- Un projet équipé de [shipyard](https://github.com/vemore/claude-shipyard) (livraison par pull requests en parallèle) garde sa propre méthode : un projet suit l'une ou l'autre.
+- Cloud sessions do not load the marketplaces a project declares, so the common rules are not injected there unless the plugin is synced to the account.
+- The checks report, they do not block.
+- A project set up with [shipyard](https://github.com/vemore/claude-shipyard) (parallel delivery through pull requests) keeps its own method: a project follows one or the other.
 
-## Licence
+## License
 
 [MIT](LICENSE).

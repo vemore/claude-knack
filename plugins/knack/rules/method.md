@@ -1,6 +1,6 @@
-# Working method (atelier plugin)
+# Working method (knack plugin)
 
-The project's own CLAUDE.md wins wherever it says otherwise. Write documentation in the language the project already uses.
+The project's own CLAUDE.md wins wherever it says otherwise. These instructions are in English; the project's documentation (CLAUDE.md, wiki, skills, backlog) is written in **the project's language**: the one given below, otherwise the one its documentation already uses.
 
 ## Where each thing goes
 | What you have | Where it goes |
@@ -22,16 +22,16 @@ The project's own CLAUDE.md wins wherever it says otherwise. Write documentation
 - **Create** one as soon as a procedure will probably be needed again, from what was really done and worked in the session, never from what should work.
 - **Improve** one the moment its execution fails, misleads or needs a workaround: fix the step itself, and add a dated line under its known pitfalls. Do it before moving on.
 - Look for an existing skill to extend before adding one. A skill links to the wiki for facts instead of copying them.
-- How: `/atelier:skill`.
+- How: `/knack:skill`.
 
 ## Backlog
 - A defect found in passing, unrelated to the task: fix it now if it is trivial (typo, dead link); otherwise write a backlog entry and carry on with the task.
 - One file per problem, with the evidence, why it is not trivial, and options. Delete it, or mark it resolved, in the commit that solves it.
-- Format and sorting: `/atelier:backlog`.
+- Format and sorting: `/knack:backlog`.
 
 ## Multi-agent workflows
-- For a somewhat complex task (several files, sources or independent steps), use a workflow when the user or the project's CLAUDE.md asks for it. How, with the model per task and the escalation: `/atelier:lancer-workflow`.
+- For a somewhat complex task (several files, sources or independent steps), use a workflow when the user or the project's CLAUDE.md asks for it. How, with the model per task and the escalation: `/knack:workflow`.
 - Work done by an agent is reviewed by another agent.
 
 ## Method itself
-A defect or improvement that would help every project belongs in the plugin: propose `/atelier:remonter`. Never edit the installed copy of the plugin.
+A defect or improvement that would help every project belongs in the plugin: propose `/knack:upstream`. Never edit the installed copy of the plugin.

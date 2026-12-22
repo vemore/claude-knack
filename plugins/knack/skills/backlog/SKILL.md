@@ -1,12 +1,14 @@
 ---
 name: backlog
-description: "Write, sort or work through the project's backlog, one file per problem. Use to record a defect found in passing or an idea to decide later, to review what is still open, or to pick and close an entry, in a project that uses the atelier method."
+description: "Write, sort or work through the project's backlog, one file per problem. Use to record a defect found in passing or an idea to decide later, to review what is still open, or to pick and close an entry, in a project that uses the knack method."
 ---
 
 # Backlog
 
-The folder is `backlog` in `.claude/atelier.json` (default `backlog/`). Its `README.md` gives the
-format; if the project has its own, follow it. No README: copy `templates/backlog-README.md` of the plugin.
+The folder is `backlog` in `.knack.json` (default `backlog/`). Its `README.md` gives the
+format; if the project has its own, follow it. No README: write one from the output of
+`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/docs.py" template backlog`, translated into the
+project's language.
 
 ## Record a problem
 

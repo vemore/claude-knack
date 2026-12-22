@@ -1,0 +1,9 @@
+{
+  "name": "knack",
+  "description": "Your projects pick up the knack: a light working method, a wiki for facts, skills for procedures, one file per backlog problem, reviewed multi-agent workflows. Sets up new projects and migrates existing ones without losing a line of their documentation.",
+  "author": { "name": "vemore", "url": "https://github.com/vemore" },
+  "homepage": "https://github.com/vemore/claude-knack",
+  "repository": "https://github.com/vemore/claude-knack",
+  "license": "MIT",
+  "keywords": ["wiki", "skills", "backlog", "workflow", "migration"]
+}

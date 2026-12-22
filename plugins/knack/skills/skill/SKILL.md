@@ -19,7 +19,7 @@ description: "Create a project skill from a procedure that just worked, or impro
 2. Go back over **what was really done** in the session: keep the commands that worked, exactly as run,
    and turn the failed attempts into pitfalls. Do not write a step that was not executed; if one is
    needed, mark it "not tested".
-3. Write `.claude/skills/<name>/SKILL.md`, in the project's language:
+3. Write `.claude/skills/<name>/SKILL.md`, in the project's language, headings included:
 
    ```markdown
    ---
@@ -53,5 +53,5 @@ As soon as the workaround is found, before going on with the task:
    only if the reason is not obvious from the step.
 3. Delete what became false, and pitfalls that can no longer happen. A skill is not a log.
 4. Run the corrected step again if it is safe to do so, otherwise say it was not tested.
-5. The skill belongs to a plugin: do not edit the installed copy. For atelier, `/atelier:remonter`;
+5. The skill belongs to a plugin: do not edit the installed copy. For knack, `/knack:upstream`;
    otherwise tell the user.

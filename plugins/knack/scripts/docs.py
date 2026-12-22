@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Deterministic checks of a project's documentation, used by the atelier hooks and skills.
+"""Deterministic checks of a project's documentation, used by the knack hooks and skills.
 
     docs.py check [ROOT]              problems against the method (exit 1 if any)
     docs.py inventory [ROOT]          every instruction and Markdown file, with its sections
     docs.py coverage BASE [ROOT]      lines of the documentation at git ref BASE that are in no
                                       Markdown file any more (exit 1 if any)
+    docs.py template NAME              print a file of templates/: CLAUDE, backlog (models) or destinations
 
-``check`` needs ``.claude/atelier.json``; the two others work on any git repository. Nothing
+``check`` needs ``.knack.json``; ``inventory`` and ``coverage`` work on any git repository. Nothing
 here writes a file. Exit 2 is a usage or configuration error.
 """
 
@@ -17,9 +18,9 @@ import re
 import subprocess
 import sys
 
-CONFIG = os.path.join(".claude", "atelier.json")
+CONFIG = ".knack.json"
 DEFAULTS = {"wiki": "wiki", "backlog": "backlog", "max_lines": 100, "exempt": [],
-            "delivery": "ask", "test": "", "review": ""}
+            "delivery": "ask", "test": "", "review": "", "language": ""}
 DELIVERY = {
     "ask": "commit and push only when the user asks.",
     "commit": "commit each finished and tested task; push only when the user asks.",
@@ -245,6 +246,10 @@ def coverage(root, base):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[0] == "template" and argv[1] in ("CLAUDE", "backlog", "destinations"):
+        print(read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates",
+                                argv[1] + ".md")), end="")
+        return 0
     if not argv or argv[0] not in ("check", "inventory", "coverage") or (
             argv[0] == "coverage" and len(argv) < 2):
         print(__doc__, file=sys.stderr)

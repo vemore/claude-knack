@@ -31,5 +31,5 @@ jobs:
       - name: Manifests are valid JSON
         run: |
           python -m json.tool .claude-plugin/marketplace.json
-          python -m json.tool plugins/atelier/.claude-plugin/plugin.json
-          python -m json.tool plugins/atelier/hooks/hooks.json
+          python -m json.tool plugins/knack/.claude-plugin/plugin.json
+          python -m json.tool plugins/knack/hooks/hooks.json
