@@ -13,7 +13,7 @@ The plugin speaks English; **the documentation it writes is in your project's la
 ## Install
 
 ```text
-/plugin marketplace add vemore/claude-knack
+/plugin marketplace add https://github.com/vemore/claude-knack
 /plugin install knack@claude-knack
 ```
 
